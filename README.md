@@ -88,7 +88,7 @@ Open http://localhost:5050
 
 **Categories**: `automation-heavy`, `web-dev`, `data`, `ai-ml`, `devops`, `fullstack`, `scraping`, `other`
 
-**LLM**: Google Gemini 2.0 Flash (`models/gemini-2.0-flash`) via **Google Gemini (PaLM) API** credentials in n8n
+**LLM**: Google Gemini 3.6 Flash (`models/gemini-3.6-flash`) via **Google Gemini (PaLM) API** credentials in n8n
 
 **n8n API endpoints** (served by Flask):
 - `GET /api/untagged-skills` — returns persons with untagged skills
