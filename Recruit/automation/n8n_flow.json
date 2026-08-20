@@ -1,0 +1,243 @@
+{
+  "name": "ConsultBae — LLM Skill Category Tagger",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://host.docker.internal:5050/api/untagged-skills",
+        "options": {}
+      },
+      "id": "fetch-untagged",
+      "name": "Fetch Untagged Skills",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [400, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-1",
+              "leftValue": "={{ $json.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-empty",
+      "name": "Has Untagged?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [620, 300]
+    },
+    {
+      "parameters": {
+        "options": {
+          "batchSize": 1,
+          "reset": false
+        }
+      },
+      "id": "split-batches",
+      "name": "Split Into Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [840, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst person = item.json;\n\n// Build the classification prompt as the user message\nconst prompt = `You are a skill classifier for a tech recruitment platform.\nGiven a person's skills, classify them into exactly ONE of these categories:\n- automation-heavy: n8n, zapier, make, rpa, workflow automation\n- web-dev: react, javascript, html, css, next.js, frontend\n- data: pandas, sql, python, mongodb, mysql, data analysis\n- devops: docker, kubernetes, ci/cd, linux, cloud\n- fullstack: mix of frontend + backend + database\n- ai-ml: langchain, machine learning, nlp, llms, openai\n- scraping: selenium, web scraping, playwright, puppeteer\n- other: everything else\n\nPerson ID: ${person.id}\nName: ${person.full_name}\nSkills: ${person.skills}\n\nRespond with ONLY a JSON object, no markdown, no explanation:\n{\"person_id\": ${person.id}, \"category\": \"<category>\"}`;\n\nreturn [{ json: { prompt, person_id: person.id, full_name: person.full_name, skills: person.skills } }];"
+      },
+      "id": "prepare-prompt",
+      "name": "Prepare Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1060, 180]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}"
+      },
+      "id": "llm-chain",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [1280, 180]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.6-flash",
+        "options": {
+          "temperature": 0.1,
+          "maxOutputTokens": 120
+        }
+      },
+      "id": "gemini-llm",
+      "name": "Gemini LLM — Classify Skills",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [1280, 380],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gemini-creds",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  let content = '';\n\n  // n8n chainLlm returns text in item.json.text\n  if (item.json.text) {\n    content = item.json.text;\n  } else if (item.json.output) {\n    content = item.json.output;\n  } else if (item.json.response) {\n    content = item.json.response;\n  } else {\n    content = JSON.stringify(item.json);\n  }\n\n  // Strip markdown fences\n  content = content.replace(/```json?/gi, '').replace(/```/g, '').trim();\n\n  try {\n    const parsed = JSON.parse(content);\n    if (parsed.person_id && parsed.category) {\n      results.push({ json: { person_id: parsed.person_id, category: parsed.category } });\n    }\n  } catch (e) {\n    const match = content.match(/\\{[^}]+\\}/);\n    if (match) {\n      try {\n        const parsed = JSON.parse(match[0]);\n        results.push({ json: { person_id: parsed.person_id, category: parsed.category } });\n      } catch (e2) {\n        console.error('Could not parse LLM response:', content);\n      }\n    }\n  }\n}\n\nreturn results.length > 0 ? results : [{ json: { error: 'No parseable response', raw: $input.first().json } }];"
+      },
+      "id": "parse-response",
+      "name": "Parse LLM Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1500, 180]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5050/api/tag-skills",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "write-tags-back",
+      "name": "Write Tags to DB",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1720, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Check if there are more batches to process\nconst splitNode = $node['Split Into Batches'];\nreturn [{ json: { tagged: $input.first().json.tagged || 0, message: 'Batch processed successfully' } }];"
+      },
+      "id": "batch-result",
+      "name": "Batch Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1940, 180]
+    },
+    {
+      "parameters": {
+        "content": "## ℹ️ No untagged skills found\nAll persons already have skill categories assigned.",
+        "options": {}
+      },
+      "id": "nothing-to-do",
+      "name": "Nothing To Do",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [840, 420]
+    },
+    {
+      "parameters": {
+        "amount": 13,
+        "unit": "seconds"
+      },
+      "id": "rate-limit-wait",
+      "name": "Rate Limit Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [2160, 180]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [{ "node": "Fetch Untagged Skills", "type": "main", "index": 0 }]
+      ]
+    },
+    "Fetch Untagged Skills": {
+      "main": [
+        [{ "node": "Has Untagged?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Has Untagged?": {
+      "main": [
+        [{ "node": "Split Into Batches", "type": "main", "index": 0 }],
+        [{ "node": "Nothing To Do", "type": "main", "index": 0 }]
+      ]
+    },
+    "Split Into Batches": {
+      "main": [
+        [],
+        [{ "node": "Prepare Prompt", "type": "main", "index": 0 }]
+      ]
+    },
+    "Prepare Prompt": {
+      "main": [
+        [{ "node": "Basic LLM Chain", "type": "main", "index": 0 }]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [{ "node": "Parse LLM Response", "type": "main", "index": 0 }]
+      ]
+    },
+    "Gemini LLM — Classify Skills": {
+      "ai_languageModel": [
+        [{ "node": "Basic LLM Chain", "type": "ai_languageModel", "index": 0 }]
+      ]
+    },
+    "Parse LLM Response": {
+      "main": [
+        [{ "node": "Write Tags to DB", "type": "main", "index": 0 }]
+      ]
+    },
+    "Write Tags to DB": {
+      "main": [
+        [{ "node": "Batch Result", "type": "main", "index": 0 }]
+      ]
+    },
+    "Batch Result": {
+      "main": [
+        [{ "node": "Rate Limit Wait", "type": "main", "index": 0 }]
+      ]
+    },
+    "Rate Limit Wait": {
+      "main": [
+        [{ "node": "Split Into Batches", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "tags": ["consultbae", "skill-tagging", "llm", "gemini"],
+  "triggerCount": 0,
+  "updatedAt": "2026-08-19T12:00:00.000Z",
+  "versionId": "2"
+}

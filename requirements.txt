@@ -1,0 +1,8 @@
+pandas==2.2.2
+rapidfuzz==3.9.3
+phonenumbers==8.13.39
+flask==3.0.3
+pydub==0.25.1
+ffmpeg-python==0.2.0
+email-validator==2.1.1
+requests==2.32.3

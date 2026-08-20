@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Cloud — Audio Submission</title>
+  <meta name="description" content="Submit your audio recording for Voice Cloud gig projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="nav-brand" href="/">
+      <img src="/static/assets/logo.png" alt="Voice Cloud" class="nav-logo-img"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+      <div class="nav-logo" style="display:none">VC</div>
+      <span>Voice Cloud</span>
+    </a>
+    <a href="/submissions" class="nav-link">View Submissions</a>
+  </nav>
+
+  <main class="container">
+
+    <div class="hero">
+      <h1 class="hero-title">Audio Submission</h1>
+    </div>
+
+    <div class="card form-card">
+      <form id="submitForm" action="/submit" method="POST" enctype="multipart/form-data">
+
+        <div class="form-section">
+          <h2 class="section-title">Your Details</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name <span class="required">*</span></label>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2 class="section-title">Audio Sample</h2>
+
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" id="tab-record" role="tab"
+                    aria-selected="true" aria-controls="panel-record" onclick="switchTab('record')">
+              Record
+            </button>
+            <button type="button" class="tab" id="tab-upload" role="tab"
+                    aria-selected="false" aria-controls="panel-upload" onclick="switchTab('upload')">
+              Upload
+            </button>
+          </div>
+
+          <div class="tab-panel active" id="panel-record" role="tabpanel">
+            <div class="recorder-area" id="recorderArea">
+              <canvas id="waveform" width="600" height="60"></canvas>
+              <div class="timer" id="timer">00:00</div>
+              <div class="recorder-controls">
+                <button type="button" id="startBtn" class="btn btn-record" onclick="startRecording()">
+                  Start Recording
+                </button>
+                <button type="button" id="stopBtn" class="btn btn-stop" onclick="stopRecording()" disabled>
+                  Stop
+                </button>
+              </div>
+              <div id="playbackArea" class="playback-area hidden">
+                <p class="playback-label">Preview</p>
+                <audio id="audioPlayback" controls></audio>
+                <div class="playback-controls">
+                  <button type="button" class="btn btn-discard" onclick="discardRecording()">
+                    Discard &amp; Re-record
+                  </button>
+                </div>
+              </div>
+              <input type="hidden" name="recorded_audio" id="recordedAudioInput" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-upload" role="tabpanel">
+            <div class="upload-area" id="uploadArea"
+                 ondragover="event.preventDefault(); this.classList.add('dragover')"
+                 ondragleave="this.classList.remove('dragover')"
+                 ondrop="handleDrop(event)">
+              <span class="upload-icon">+</span>
+              <p class="upload-text">Drag & drop your audio file here</p>
+              <p class="upload-sub">or</p>
+              <label class="btn btn-secondary" for="audio_file">Browse Files</label>
+              <input type="file" id="audio_file" name="audio_file"
+                     accept=".wav,.mp3,.ogg,.webm,.m4a,.flac,.opus"
+                     onchange="previewFile(this)" style="display:none" />
+              <div id="filePreview" class="file-preview hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" id="submitBtn" class="btn btn-primary btn-large">
+            <span class="btn-text">Submit Recording</span>
+            <span class="btn-spinner hidden">⟳</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+
+
+  </main>
+
+  <script src="/static/recorder.js"></script>
+</body>
+</html>

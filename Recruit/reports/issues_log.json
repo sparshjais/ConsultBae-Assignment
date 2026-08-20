@@ -1,0 +1,968 @@
+[
+  {
+    "source": "source1_naukri_applicants",
+    "row": 2,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000254' normalized to '9000000254'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 3,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000237' normalized to '9000000237'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 4,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000287' normalized to '9000000287'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 5,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000113' normalized to '9000000113'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 6,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '4.2' interpreted as 4.2 lakhs for Amit Agarwal",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 6,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000288' normalized to '9000000288'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 7,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000143' normalized to '9000000143'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 8,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '8.3' interpreted as 8.3 lakhs for Shreya Gupta",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 8,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000227' normalized to '9000000227'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 9,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000138' normalized to '9000000138'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 10,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000222' normalized to '9000000222'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 11,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000167' normalized to '9000000167'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 12,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000260' normalized to '9000000260'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 13,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000114' normalized to '9000000114'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 14,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '5.1' interpreted as 5.1 lakhs for Nikhil Malhotra",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 14,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000145' normalized to '9000000145'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 15,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000211' normalized to '9000000211'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 16,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '6.1' interpreted as 6.1 lakhs for Ritu Sharma",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 16,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000146' normalized to '9000000146'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 17,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '5.8' interpreted as 5.8 lakhs for Arjun Mishra",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 17,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000106' normalized to '9000000106'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 18,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '11.2' interpreted as 11.2 lakhs for Meera Bhatia",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 18,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000223' normalized to '9000000223'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 19,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '7.6' interpreted as 7.6 lakhs for Varun Jain",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 19,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000263' normalized to '9000000263'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 20,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000131' normalized to '9000000131'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 21,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '2.4' interpreted as 2.4 lakhs for Kavya Mehta",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 21,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000177' normalized to '9000000177'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 22,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '10.0' interpreted as 10.0 lakhs for Sneha Chopra",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 22,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000162' normalized to '9000000162'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 23,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000116' normalized to '9000000116'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 24,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '11.9' interpreted as 11.9 lakhs for Pooja Gupta",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 24,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000271' normalized to '9000000271'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 25,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '6.1' interpreted as 6.1 lakhs for R. Verma",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 25,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000294' normalized to '9000000294'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 26,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000229' normalized to '9000000229'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 27,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '7.8' interpreted as 7.8 lakhs for Nikhil Chopra",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 27,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000103' normalized to '9000000103'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 28,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '6.6' interpreted as 6.6 lakhs for Priya Saxena",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 28,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000231' normalized to '9000000231'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 29,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000170' normalized to '9000000170'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 30,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000133' normalized to '9000000133'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 31,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '6.1' interpreted as 6.1 lakhs for Rohit Verma",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 31,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000294' normalized to '9000000294'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 31,
+    "issue_type": "DUPLICATE_EMAIL_IN_FILE",
+    "detail": "Email 'rohit.verma13@mailtest.example.org' already seen at row 25 (Rohit Verma)",
+    "action": "Will merge into existing person record"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 31,
+    "issue_type": "DUPLICATE_PHONE_IN_FILE",
+    "detail": "Phone '9000000294' already seen at row 25 (Rohit Verma)",
+    "action": "Will merge \u2014 same person with different email variant"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 32,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '7.6' interpreted as 7.6 lakhs for Rohit Nair",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 32,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000268' normalized to '9000000268'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 33,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000296' normalized to '9000000296'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 34,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '2.7' interpreted as 2.7 lakhs for Rahul Chopra",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 34,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000137' normalized to '9000000137'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 35,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000202' normalized to '9000000202'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 36,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '11.4' interpreted as 11.4 lakhs for Amit Reddy",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 36,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000165' normalized to '9000000165'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 37,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '7.8' interpreted as 7.8 lakhs for Nikhil Chopra",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 37,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000103' normalized to '9000000103'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 37,
+    "issue_type": "DUPLICATE_PHONE_IN_FILE",
+    "detail": "Phone '9000000103' already seen at row 27 (Nikhil Chopra)",
+    "action": "Will merge \u2014 same person with different email variant"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 38,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000148' normalized to '9000000148'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 39,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '9.3' interpreted as 9.3 lakhs for Nikhil Mehta",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 39,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000104' normalized to '9000000104'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 40,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '5.9' interpreted as 5.9 lakhs for Isha Kapoor",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 40,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000295' normalized to '9000000295'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 41,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '9000000212' normalized to '9000000212'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 42,
+    "issue_type": "CTC_UNIT_AMBIGUOUS",
+    "detail": "CTC '10.3' interpreted as 10.3 lakhs for Isha Sharma",
+    "action": "Converted to absolute rupees"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 42,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+919000000259' normalized to '9000000259'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source1_naukri_applicants",
+    "row": 43,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '09000000273' normalized to '9000000273'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 4,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'active' for Karan Bhatia",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 5,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'ACTIVE' for Arjun Mishra",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 6,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'active' for Isha Kapoor",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 7,
+    "issue_type": "EMAIL_UPPERCASE",
+    "detail": "Email 'ISHA.CHOPRA95@MAILTEST.EXAMPLE.ORG' was uppercased",
+    "action": "Lowercased"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 7,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'active' for Isha Chopra",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 8,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'active' for Meera Bhatia",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 11,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'paused' for Tanvi Gupta",
+    "action": "Normalized to 'Paused'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 12,
+    "issue_type": "BLANK_ROW",
+    "detail": "Completely empty row",
+    "action": "Skipped"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 13,
+    "issue_type": "EMAIL_UPPERCASE",
+    "detail": "Email 'VARUN.SAXENA21@EXAMPLE.IN' was uppercased",
+    "action": "Lowercased"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 15,
+    "issue_type": "EMAIL_UPPERCASE",
+    "detail": "Email 'DEEPAK.NAIR44@EXAMPLE.COM' was uppercased",
+    "action": "Lowercased"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 15,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'paused' for Deepak Nair",
+    "action": "Normalized to 'Paused'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 16,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'ACTIVE' for Gaurav Mehta",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 17,
+    "issue_type": "EMAIL_UPPERCASE",
+    "detail": "Email 'NEHA.BHATIA60@MAILTEST.EXAMPLE.ORG' was uppercased",
+    "action": "Lowercased"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 19,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'ACTIVE' for Manish Bhatia",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 20,
+    "issue_type": "SHIFTED_COLUMNS",
+    "detail": "email_id field contains skills data: 'react, javascript, mysql'",
+    "action": "Row identified as column-shifted duplicate of Isha Chopra \u2014 skipped"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 22,
+    "issue_type": "EMAIL_UPPERCASE",
+    "detail": "Email 'KARAN.CHOPRA76@MAILTEST.EXAMPLE.ORG' was uppercased",
+    "action": "Lowercased"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 22,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'ACTIVE' for Karan Chopra",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 23,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'ACTIVE' for Vikram Mehta",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 25,
+    "issue_type": "EMAIL_UPPERCASE",
+    "detail": "Email 'KAVYA.VERMA74@MAILTEST.EXAMPLE.ORG' was uppercased",
+    "action": "Lowercased"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 25,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'active' for Kavya Verma",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 26,
+    "issue_type": "EMAIL_UPPERCASE",
+    "detail": "Email 'TANVI.REDDY80@EXAMPLE.COM' was uppercased",
+    "action": "Lowercased"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 26,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'paused' for Tanvi Reddy",
+    "action": "Normalized to 'Paused'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 27,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'ACTIVE' for Varun Singh",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 28,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'ACTIVE' for Tanvi Kapoor",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 31,
+    "issue_type": "EMAIL_UPPERCASE",
+    "detail": "Email 'TANVI.SHARMA56@MAILTEST.EXAMPLE.ORG' was uppercased",
+    "action": "Lowercased"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 31,
+    "issue_type": "STATUS_INCONSISTENT",
+    "detail": "Status 'ACTIVE' for Tanvi Sharma",
+    "action": "Normalized to 'Active'"
+  },
+  {
+    "source": "source2_gig_workers",
+    "row": 32,
+    "issue_type": "EMAIL_UPPERCASE",
+    "detail": "Email 'DEEPAK.NAIR57@EXAMPLE.IN' was uppercased",
+    "action": "Lowercased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 3,
+    "issue_type": "NAME_ALL_CAPS",
+    "detail": "Name 'RITU SHARMA' was all-caps",
+    "action": "Title-cased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 3,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'yes' for Ritu Sharma",
+    "action": "Normalized to True"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 4,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000231' normalized to '9000000231'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 4,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'No' for Priya Saxena",
+    "action": "Normalized to False"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 5,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+91-9000000131' normalized to '9000000131'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 5,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'No' for Arjun Mehta",
+    "action": "Normalized to False"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 6,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+91-9000000104' normalized to '9000000104'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 7,
+    "issue_type": "NAME_ALL_CAPS",
+    "detail": "Name 'RAHUL MALHOTRA' was all-caps",
+    "action": "Title-cased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 7,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000260' normalized to '9000000260'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 7,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'No' for Rahul Malhotra",
+    "action": "Normalized to False"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 8,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'yes' for Deepak Mehta",
+    "action": "Normalized to True"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 9,
+    "issue_type": "NAME_ALL_CAPS",
+    "detail": "Name 'SAHIL MALHOTRA' was all-caps",
+    "action": "Title-cased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 10,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+91-9000000227' normalized to '9000000227'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 10,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'yes' for Shreya Gupta",
+    "action": "Normalized to True"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 12,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000263' normalized to '9000000263'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 12,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'yes' for Varun Jain",
+    "action": "Normalized to True"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 13,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000148' normalized to '9000000148'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 14,
+    "issue_type": "NAME_ALL_CAPS",
+    "detail": "Name 'KARAN BHATIA' was all-caps",
+    "action": "Title-cased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 14,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'yes' for Karan Bhatia",
+    "action": "Normalized to True"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 15,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000106' normalized to '9000000106'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 15,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'No' for Arjun Mishra",
+    "action": "Normalized to False"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 16,
+    "issue_type": "DUPLICATE_HEADER",
+    "detail": "Header row repeated mid-file",
+    "action": "Skipped"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 17,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+91-9000000295' normalized to '9000000295'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 17,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'yes' for Isha Kapoor",
+    "action": "Normalized to True"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 18,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000138' normalized to '9000000138'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 18,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'No' for Isha Chopra",
+    "action": "Normalized to False"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 19,
+    "issue_type": "NAME_ALL_CAPS",
+    "detail": "Name 'MEERA BHATIA' was all-caps",
+    "action": "Title-cased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 19,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000223' normalized to '9000000223'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 19,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'No' for Meera Bhatia",
+    "action": "Normalized to False"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 20,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'No' for Vikram Saxena",
+    "action": "Normalized to False"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 22,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'No' for Tanvi Gupta",
+    "action": "Normalized to False"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 23,
+    "issue_type": "NAME_ALL_CAPS",
+    "detail": "Name 'VARUN SAXENA' was all-caps",
+    "action": "Title-cased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 23,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000170' normalized to '9000000170'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 24,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+91-9000000162' normalized to '9000000162'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 25,
+    "issue_type": "NAME_ALL_CAPS",
+    "detail": "Name 'DEEPAK NAIR' was all-caps",
+    "action": "Title-cased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 25,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000296' normalized to '9000000296'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 25,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'Yes' for Deepak Nair",
+    "action": "Normalized to True"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 27,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'No' for Neha Bhatia",
+    "action": "Normalized to False"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 28,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'Yes' for Arjun Mehta",
+    "action": "Normalized to True"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 29,
+    "issue_type": "NAME_ALL_CAPS",
+    "detail": "Name 'MANISH BHATIA' was all-caps",
+    "action": "Title-cased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 29,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000161' normalized to '9000000161'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 29,
+    "issue_type": "VERIFIED_FORMAT",
+    "detail": "Verified 'Yes' for Manish Bhatia",
+    "action": "Normalized to True"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 30,
+    "issue_type": "NAME_ALL_CAPS",
+    "detail": "Name 'DIVYA CHOPRA' was all-caps",
+    "action": "Title-cased"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 31,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '919000000245' normalized to '9000000245'",
+    "action": "Normalized"
+  },
+  {
+    "source": "source3_cbnexus_contacts",
+    "row": 32,
+    "issue_type": "PHONE_FORMAT",
+    "detail": "Phone '+91-9000000261' normalized to '9000000261'",
+    "action": "Normalized"
+  }
+]

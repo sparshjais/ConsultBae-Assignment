@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Cloud — All Submissions</title>
+  <meta name="description" content="View all audio submissions with extracted metadata." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="nav-brand" href="/">
+      <img src="/static/assets/logo.png" alt="Voice Cloud" class="nav-logo-img"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+      <div class="nav-logo" style="display:none">VC</div>
+      <span>Voice Cloud</span>
+    </a>
+    <a href="/" class="nav-link">New Submission</a>
+  </nav>
+
+  <main class="container">
+
+    <div class="hero">
+      <h1 class="hero-title">Submissions</h1>
+      <p class="hero-sub">
+        {{ submissions|length }} recording{% if submissions|length != 1 %}s{% endif %} collected
+      </p>
+    </div>
+
+    {% if submissions %}
+    <form action="/delete-submissions" method="POST" id="deleteForm">
+      <div class="actions-bar" style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+        <button type="submit" class="btn btn-discard" id="deleteBtn" disabled style="background-color: #ef4444; color: white; border: none;">
+          Delete Selected
+        </button>
+      </div>
+    <div class="card table-card">
+      <div class="table-scroll">
+        <table class="submissions-table" id="submissionsTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" onclick="toggleAll(this)"></th>
+              <th onclick="sortTable(1)" class="sortable">#</th>
+              <th onclick="sortTable(2)" class="sortable">Name</th>
+              <th onclick="sortTable(2)" class="sortable">Phone</th>
+              <th onclick="sortTable(3)" class="sortable">Date</th>
+              <th onclick="sortTable(4)" class="sortable">Duration</th>
+              <th onclick="sortTable(5)" class="sortable">Sample Rate</th>
+              <th onclick="sortTable(6)" class="sortable">Bitrate</th>
+              <th onclick="sortTable(7)" class="sortable">Loudness</th>
+              <th>Quality</th>
+              <th>Match</th>
+              <th>Play</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in submissions %}
+            <tr class="submission-row">
+              <td><input type="checkbox" name="submission_ids" value="{{ s.id }}" class="row-checkbox" onclick="updateDeleteBtn()"></td>
+              <td class="col-id">{{ s.id }}</td>
+              <td class="col-name">
+                <div class="name-cell">
+                  <div class="name-avatar">{{ s.submitter_name[0].upper() }}</div>
+                  <span>{{ s.submitter_name }}</span>
+                </div>
+              </td>
+              <td class="col-phone">{{ s.phone or '—' }}</td>
+              <td class="col-date">
+                <span title="{{ s.submitted_at }}">
+                  {{ s.submitted_at[:10] if s.submitted_at else '—' }}
+                </span>
+              </td>
+              <td class="col-num">
+                {% if s.duration_sec is not none %}
+                  {% set mins = (s.duration_sec // 60)|int %}
+                  {% set secs = (s.duration_sec % 60)|round(1) %}
+                  {{ "%d:%04.1f"|format(mins, secs) }}s
+                {% else %}—{% endif %}
+              </td>
+              <td class="col-num">
+                {% if s.sample_rate_khz is not none %}{{ s.sample_rate_khz }} kHz
+                {% else %}—{% endif %}
+              </td>
+              <td class="col-num">
+                {% if s.bitrate_kbps is not none %}{{ s.bitrate_kbps }} kbps
+                {% else %}—{% endif %}
+              </td>
+              <td class="col-num">
+                {% if s.loudness_dbfs is not none %}{{ s.loudness_dbfs }} dBFS
+                {% else %}—{% endif %}
+              </td>
+              <td>
+                {% if s.noise_estimate %}
+                  <span class="badge badge-{{ s.noise_estimate|replace('/', '-') }}">
+                    {{ s.noise_estimate }}
+                  </span>
+                {% else %}—{% endif %}
+              </td>
+              <td>
+                {% if s.person_id %}
+                  <span class="badge badge-matched" title="Matched to: {{ s.matched_name }}">
+                    #{{ s.person_id }}
+                  </span>
+                {% else %}
+                  <span class="badge badge-unmatched">New</span>
+                {% endif %}
+              </td>
+              <td class="col-play">
+                <div class="player-cell">
+                  <audio id="audio-{{ s.id }}" src="/audio/{{ s.filename }}" preload="none"></audio>
+                  <button type="button" class="play-btn" id="play-btn-{{ s.id }}"
+                          onclick="togglePlay({{ s.id }})"
+                          title="Play {{ s.submitter_name }}'s recording">
+                    ▶
+                  </button>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </form>
+
+    {% else %}
+    <div class="empty-state card">
+      <div class="empty-icon">—</div>
+      <h2>No submissions yet</h2>
+      <p>Be the first to submit an audio recording.</p>
+      <a href="/" class="btn btn-primary">Submit Now</a>
+    </div>
+    {% endif %}
+
+  </main>
+
+  <script>
+    let currentAudio = null;
+    let currentBtn = null;
+
+    function togglePlay(id) {
+      const audio = document.getElementById('audio-' + id);
+      const btn   = document.getElementById('play-btn-' + id);
+
+      if (currentAudio && currentAudio !== audio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentBtn.textContent = '▶';
+        currentBtn.classList.remove('playing');
+      }
+
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = '⏸';
+        btn.classList.add('playing');
+        currentAudio = audio;
+        currentBtn = btn;
+      } else {
+        audio.pause();
+        btn.textContent = '▶';
+        btn.classList.remove('playing');
+        currentAudio = null;
+        currentBtn = null;
+      }
+
+      audio.onended = () => {
+        btn.textContent = '▶';
+        btn.classList.remove('playing');
+        currentAudio = null;
+        currentBtn = null;
+      };
+    }
+
+    let sortState = { col: -1, asc: true };
+
+    function sortTable(col) {
+      const table = document.getElementById('submissionsTable');
+      const tbody = table.querySelector('tbody');
+      const rows  = Array.from(tbody.querySelectorAll('tr'));
+      const asc   = sortState.col === col ? !sortState.asc : true;
+      sortState   = { col, asc };
+
+      rows.sort((a, b) => {
+        const av = a.cells[col]?.textContent.trim() || '';
+        const bv = b.cells[col]?.textContent.trim() || '';
+        const an = parseFloat(av), bn = parseFloat(bv);
+        if (!isNaN(an) && !isNaN(bn)) return asc ? an - bn : bn - an;
+        return asc ? av.localeCompare(bv) : bv.localeCompare(av);
+      });
+
+      rows.forEach(r => tbody.appendChild(r));
+
+      table.querySelectorAll('th.sortable').forEach((th, i) => {
+        // Offset by 1 because of the checkbox column
+        th.classList.toggle('sort-asc', (i + 1) === col && asc);
+        th.classList.toggle('sort-desc', (i + 1) === col && !asc);
+      });
+    }
+
+    function toggleAll(source) {
+      const checkboxes = document.querySelectorAll('.row-checkbox');
+      checkboxes.forEach(cb => cb.checked = source.checked);
+      updateDeleteBtn();
+    }
+
+    function updateDeleteBtn() {
+      const anyChecked = document.querySelectorAll('.row-checkbox:checked').length > 0;
+      document.getElementById('deleteBtn').disabled = !anyChecked;
+    }
+  </script>
+</body>
+</html>
